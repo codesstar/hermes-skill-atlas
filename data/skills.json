@@ -547,6 +547,15 @@
           "detail": "不依赖本地浏览器，通过 Cloudflare Browser Rendering 爬取、提取网页内容。需 hermes-agent v0.3.0+。",
           "stars": "6",
           "isNew": true
+        },
+        {
+          "name": "hermes-epitome",
+          "source": "community",
+          "description": "277篇Hermes官方文档浓缩为7个渐进式Skill，跨模型通用",
+          "install": "hermes skills tap add bbrandlegacy/hermes-epitome && hermes skills install bbrandlegacy/hermes-epitome/using-hermes-agent",
+          "repo": "https://github.com/bbrandlegacy/hermes-epitome",
+          "detail": "将 Hermes Agent v1.1.2 全量 277 篇官方文档（~196 万 tokens）提炼为 7 个模块化 agentskills.io 技能与 15 份参考手册，并附单文件 Web 摘要。支持 Claude Code、Codex、Gemini、Cursor、ChatGPT 与 Hermes 自身使用，经过 7 子代理逐行 QA 核验。",
+          "isNew": true
         }
       ]
     },
