@@ -45,13 +45,14 @@
     color: var(--text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    padding-top: 56px;
   }
 
   /* Hero */
   .hero {
     background: linear-gradient(180deg, #1E1A16 0%, var(--bg) 100%);
-    padding: 120px 32px 0;
+    padding: 24px 32px 0;
     position: relative;
     border-bottom: 1px solid var(--border);
   }
@@ -198,7 +199,7 @@
 
   /* Category tabs */
   .tabs {
-    position: fixed;
+    position: sticky;
     top: 56px;
     left: 0;
     right: 0;
@@ -207,23 +208,18 @@
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     padding: 0 24px;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
   }
-
-  .tabs::-webkit-scrollbar { display: none; }
 
   .tabs-inner {
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
-    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .tab {
-    padding: 14px 20px;
+    padding: 10px 14px;
     font-family: var(--mono);
     font-size: 0.78em;
     font-weight: 500;
@@ -253,7 +249,6 @@
 
   /* Main content */
   .main {
-    padding-top: 110px;
     min-height: 100vh;
   }
 
@@ -699,6 +694,12 @@
     display: block;
   }
 
+  /* Leave room for cards when the category list needs several rows. */
+  @media (max-width: 800px), (max-height: 560px) {
+    .tabs { position: static; padding: 0 8px; }
+    .tab { padding: 8px; }
+  }
+
   @media (max-width: 640px) {
     .card-grid { grid-template-columns: 1fr; }
     .cat-title { font-size: 1.6em; }
@@ -726,6 +727,10 @@
   </div>
 </div>
 
+<div class="tabs">
+  <div class="tabs-inner" id="tabs"></div>
+</div>
+
 <!-- Hero -->
 <div class="hero">
   <div class="hero-inner">
@@ -745,10 +750,6 @@
     <div class="stat-item"><div class="stat-num" id="stat-community">0</div><div class="stat-label">Community</div></div>
     <div class="stat-item"><div class="stat-num" id="stat-new">0</div><div class="stat-label">New</div></div>
   </div>
-</div>
-
-<div class="tabs">
-  <div class="tabs-inner" id="tabs"></div>
 </div>
 
 <!-- Search results -->
